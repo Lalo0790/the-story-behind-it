@@ -74,8 +74,9 @@ if(!reduce){
   const lb=$('#lb'),S=window.STORIES;let cur=0,last=null;
   const show=i=>{cur=(i+S.length)%S.length;const s=S[cur];
     $('#lbImg').src=`assets/qr/qr${s.n}.svg`;$('#lbImg').alt='QR code: The first '+s.title;
-    $('#lbK').textContent='The first';$('#lbT').textContent=s.title;$('#lbA').href=s.url;$('#lbC').textContent=`${s.n} / ${S.length}`};
-  const open=i=>{last=document.activeElement;show(i);lb.hidden=false;lb.classList.add('open');document.body.style.overflow='hidden';$('#lbX').focus()};
+    $('#lbK').textContent='The first';$('#lbT').textContent=s.title;$('#lbA').href=s.url;$('#lbC').textContent=`${s.n} / ${S.length}`;
+    if(!reduce&&!lb.hidden){gsap.fromTo('.lb-qr',{scale:.94,opacity:.2},{scale:1,opacity:1,duration:.5,ease:'power3.out'});gsap.fromTo('.lb-t > *',{y:26,opacity:0},{y:0,opacity:1,duration:.55,stagger:.07,ease:'power3.out'})}};
+  const open=i=>{last=document.activeElement;show(i);lb.hidden=false;lb.classList.add('open');if(!reduce){gsap.fromTo(lb,{opacity:0},{opacity:1,duration:.35});gsap.fromTo('.lb-qr',{scale:.88,y:40},{scale:1,y:0,duration:.8,ease:'back.out(1.5)'});gsap.fromTo('.lb-t > *',{y:30,opacity:0},{y:0,opacity:1,duration:.6,stagger:.08,ease:'power3.out',delay:.1})}document.body.style.overflow='hidden';$('#lbX').focus()};
   const close=()=>{lb.classList.remove('open');lb.hidden=true;document.body.style.overflow='';last&&last.focus()};
   $$('[data-open]').forEach(b=>b.onclick=()=>open(+b.dataset.open));
   $('#lbX').onclick=close;$('#lbPrev').onclick=()=>show(cur-1);$('#lbNext').onclick=()=>show(cur+1);
